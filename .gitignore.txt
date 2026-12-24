@@ -1,0 +1,14 @@
+# Maven generated files
+target/
+test-output/
+
+# Eclipse configuration files
+.classpath
+.project
+.settings/
+
+# Log files
+*.log
+
+# Environment secrets
+.env
