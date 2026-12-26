@@ -31,11 +31,14 @@ pipeline {
 					
 				
                 def urls = [
-					    DEV: 'https://api.restful-api.dev',
+					    DEV:  'https://api.restful-api.dev',
                         QA : 'https://qa.example.com',
                         UAT: 'https://uat.example.com'
 				]
 				def baseurl = urls[params.ENVIRONMENT]
+				
+                    echo "Selected environment: ${params.ENVIRONMENT}"
+                    echo "Selected base URL: ${baseurl}"
                 bat 'mvn clean test -Dbase.url=${baseurl}'
                 }
             }
