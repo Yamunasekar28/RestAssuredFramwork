@@ -35,7 +35,7 @@ pipeline {
                         QA : 'https://qa.example.com',
                         UAT: 'https://uat.example.com'
 				]
-				def baseurl = urls[params.ENVIRONMENT]]
+				def baseurl = urls[params.ENVIRONMENT]
                 bat 'mvn clean test -Dbase.url=${baseurl}'
                 }
             }
