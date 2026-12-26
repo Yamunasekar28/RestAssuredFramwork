@@ -7,7 +7,7 @@ pipeline {
         maven 'Maven3'
     }
     
-    paramters
+    parameters
     {
 		choice(
 			name: 'ENVIRONMENT',
