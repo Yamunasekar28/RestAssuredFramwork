@@ -11,6 +11,7 @@ import com.laptop.utilities.APIUtils;
 
 import io.restassured.response.Response;
 
+//Checking Jenkins automatic build trigger
 public class LaptopCRUDTest extends BaseTest {
 	private static String id;
 	@Test(priority=1)
