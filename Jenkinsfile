@@ -31,7 +31,7 @@ pipeline {
 					
 				
                 def urls = [
-					    DEV: 'https://dev.example.com',
+					    DEV: 'https://api.restful-api.dev',
                         QA : 'https://qa.example.com',
                         UAT: 'https://uat.example.com'
 				]
