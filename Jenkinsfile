@@ -6,6 +6,15 @@ pipeline {
         jdk 'JDK21'
         maven 'Maven3'
     }
+    
+    paramters
+    {
+		choice(
+			name: 'ENVIRONMENT',
+			choices: ['DEV','QA','UAT'],
+			description: 'Test environment Description'
+		)
+	}
 
     stages {
 
@@ -15,22 +24,23 @@ pipeline {
                 checkout scm
             }
         }
-
-        stage('Build') {
-            steps {
-                echo 'Compiling Maven project'
-                bat 'mvn clean test-compile'
-            }
-        }
-
         stage('Execute API Tests') {
             steps {
                 echo 'Running Laptop CRUD tests'
-                bat 'mvn test'
+                script{
+					
+				
+                def urls = [
+					    DEV: 'https://dev.example.com',
+                        QA : 'https://qa.example.com',
+                        UAT: 'https://uat.example.com'
+				]
+				def baseurl = urls[params.ENVIRONMENT]]
+                bat 'mvn clean test -Dbase.url=${baseurl}'
+                }
             }
         }
     }
-
     post {
         always {
             echo 'Publishing test reports'
