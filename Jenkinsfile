@@ -39,7 +39,7 @@ pipeline {
 				
                     echo "Selected environment: ${params.ENVIRONMENT}"
                     echo "Selected base URL: ${baseurl}"
-                bat 'mvn clean test -Dbase.url=${baseurl}'
+                bat "mvn clean test -Dbase.url=${baseurl}"
                 }
             }
         }
